@@ -13,9 +13,11 @@ Design notes
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import random
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -110,7 +112,13 @@ class Fetcher:
                 raise BuildError(
                     f"GET {url} failed: HTTP {exc.code} {exc.reason}"
                 ) from None
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            except (
+                urllib.error.URLError,
+                TimeoutError,
+                ConnectionError,
+                ssl.SSLError,
+                http.client.IncompleteRead,
+            ) as exc:
                 if attempt < self.retries:
                     self._sleep(attempt, f"{exc} for {url}")
                     continue

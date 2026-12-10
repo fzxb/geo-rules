@@ -60,7 +60,8 @@ kind = "cidr"
 repo = "gaoyifan/china-operator-ip"
 ref = "ip-lists"
 url = "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/{revision}/china6.txt"
-expect_min = 1500
+# 2026-11 upstream 1,287; keep a safe lower bound for BGP drift.
+expect_min = 1000
 
 [sources.telecom]
 kind = "cidr"
@@ -118,6 +119,8 @@ expect_min = 1
 [sources.rir_afrinic]
 kind = "rir"
 url = "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-latest"
+# 主站偶发 TLS EOF；使用 APNIC 镜像的 AFRINIC 委派数据。
+url_fallback = "https://ftp.apnic.net/stats/afrinic/delegated-afrinic-latest"
 # 无 CN 记录，保留 allow_empty。
 allow_empty = true
 expect_min = 1

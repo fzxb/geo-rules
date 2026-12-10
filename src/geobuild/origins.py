@@ -537,13 +537,28 @@ def load_dnsmasq_china(
 # ---------------------------------------------------------------------------
 
 
+def _rir_text(ctx: OriginContext, src: SourceConfig) -> str:
+    def fetch() -> str:
+        try:
+            return ctx.source_text(src).decode("utf-8", "replace")
+        except BuildError as exc:
+            if not src.url_fallback:
+                raise
+            log(f"{src.name}: {exc}; falling back to {src.url_fallback}", "warn")
+            return ctx.fetch_url(ctx.fallback_url(src), src).decode(
+                "utf-8", "replace"
+            )
+
+    return ctx.memoize(f"rir_text:{src.name}", fetch)
+
+
 def load_rir(ctx: OriginContext, src: SourceConfig, selector: str) -> Iterator[Entry]:
     country = selector.strip().upper()
     if not re.fullmatch(r"[A-Z]{2}", country):
         raise BuildError(
             f"apnic: selector must be a two letter country code, got {selector!r}"
         )
-    text = ctx.source_text(src).decode("utf-8", "replace")
+    text = _rir_text(ctx, src)
     origin = f"{src.name}:{country}"
     found = 0
     for line in text.splitlines():

@@ -480,6 +480,51 @@ class DomainRegexTest(unittest.TestCase):
                 self.assertIsNone(domain_regex_from_url(pattern))
 
 
+class RirFallbackTest(unittest.TestCase):
+    SAMPLE = (
+        b"afrinic|CN|ipv4|1.0.1.0|256|20110414|allocated\n"
+        b"afrinic|*|ipv4|*|256|summary\n"
+    )
+
+    def test_primary_failure_uses_fallback_once(self):
+        class FallbackBuilder(FakeBuilder):
+            def __init__(self, payload):
+                super().__init__(payload)
+                self.fetched = ""
+                self.memo = {}
+                self.source_calls = 0
+                self.fetch_calls = 0
+
+            def source_text(self, src):
+                del src
+                self.source_calls += 1
+                raise BuildError("primary TLS failure")
+
+            def fetch_url(self, url, src):
+                del src
+                self.fetch_calls += 1
+                self.fetched = url
+                return self.payload
+
+            def memoize(self, key, factory):
+                if key not in self.memo:
+                    self.memo[key] = factory()
+                return self.memo[key]
+
+        builder = FallbackBuilder(self.SAMPLE)
+        source = SourceConfig(
+            name="rir_afrinic",
+            kind="rir",
+            url_fallback="https://mirror.example/afrinic",
+        )
+        entries = list(load_rir(builder, source, "CN"))
+        list(load_rir(builder, source, "CN"))
+        self.assertEqual(builder.fetched, "fallback")
+        self.assertEqual(builder.source_calls, 1)
+        self.assertEqual(builder.fetch_calls, 1)
+        self.assertEqual([entry.value for entry in entries], ["1.0.1.0/24"])
+
+
 class ApnicTest(unittest.TestCase):
     SAMPLE = b"""\
 # comment
