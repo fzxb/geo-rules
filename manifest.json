@@ -1,0 +1,1677 @@
+{
+  "schema": 2,
+  "generated_at": "2026-12-12T10:54:17Z",
+  "builder": {
+    "name": "geobuild",
+    "version": "0.1.0",
+    "sing_box": "1.14.9",
+    "source_version": 3
+  },
+  "stats": {
+    "rulesets": 47,
+    "bytes": 5879203,
+    "domains": 150753,
+    "ip_cidrs": 34194
+  },
+  "notes": [
+    "gfwlist: 31 @@ exceptions are narrower than their blocked suffix and stay proxied (rule-set has no negation)",
+    "gfwlist: 1 @@ wildcard exception(s) only cover subdomains; a rule-set cannot express that, so they stay proxied (tokenplus.app)",
+    "gfwlist: 4 subdomain wildcard block rule(s) are matched at host level, i.e. widened to the parent domain (pimg.tw, sf.net, tuzaijidi.com)",
+    "gfwlist: 29 URL-path block rule(s) are matched at host level (addons.mozilla.org, akademiye.org, bbs.cantonese.asia)",
+    "domain/cn: exclude ignores 9 domain_regex entries in domain/gfw",
+    "domain/cn-global: intersect ignores 8 domain_regex entries in domain/cn",
+    "domain/cn-global: strict_subtract does not cover 9 domain_regex entries in domain/gfw; keep it matched first",
+    "domain/global: strict_subtract does not cover 8 domain_regex entries in domain/cn; keep it matched first"
+  ],
+  "checks": [
+    {
+      "name": "gfw-covered-by-cn",
+      "rulesets": [
+        "domain/gfw",
+        "domain/cn"
+      ],
+      "count": 0,
+      "total": 4407,
+      "ratio": 0.0,
+      "samples": []
+    }
+  ],
+  "drops": {
+    "dlc:amazon: excluded @cn": 57,
+    "dlc:amazon: regex (not enabled for this rule-set)": 1,
+    "dlc:apple: excluded @cn": 302,
+    "dlc:category-ads-all: regex (not enabled for this rule-set)": 1,
+    "dlc:disney: excluded @cn": 1,
+    "dlc:epicgames: excluded @cn": 2,
+    "dlc:geolocation-!cn: regex (not enabled for this rule-set)": 316,
+    "dlc:google: excluded @cn": 126,
+    "dlc:microsoft: excluded @cn": 189,
+    "dlc:steam: excluded @cn": 17,
+    "dlc:youtube: excluded @cn": 1,
+    "geo_cn:CN: filtered: not IPv4": 7202,
+    "geo_cn:CN: filtered: not IPv6": 8010,
+    "gfwlist: @@ exception narrower than block": 31,
+    "gfwlist: cidr inside a domain rule-set": 1,
+    "gfwlist: regex domain inside an ip rule-set": 9,
+    "gfwlist: suffix domain inside an ip rule-set": 4427,
+    "gfwlist:allow: regexp": 1,
+    "rir_apnic:CN: filtered: not IPv4": 2048,
+    "rir_apnic:CN: filtered: not IPv6": 8797,
+    "rir_arin:CN: filtered: not IPv4": 1,
+    "rir_arin:CN: filtered: not IPv6": 1,
+    "rir_ripe:CN: filtered: not IPv4": 18,
+    "rir_ripe:CN: filtered: not IPv6": 17
+  },
+  "sources": [
+    {
+      "name": "aws_ip",
+      "kind": "aws_ipranges",
+      "url": "https://ip-ranges.amazonaws.com/ip-ranges.json",
+      "revision": null,
+      "sha256": "e36fe68d75661314d927a8013ad2c76083761c45017bb64bb450337a2b5f04e7",
+      "bytes": 2775152,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "bgp_v4",
+      "kind": "ip2asn",
+      "url": "https://iptoasn.com/data/ip2asn-v4.tsv.gz",
+      "revision": null,
+      "sha256": "b881d19d4918552e5dca17ec0ee327d4b3873d629799063b575efb002c6dcd90",
+      "bytes": 8697031,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "bgp_v6",
+      "kind": "ip2asn",
+      "url": "https://iptoasn.com/data/ip2asn-v6.tsv.gz",
+      "revision": null,
+      "sha256": "fcb95a83b58114873c87fdad6a92807c50818acc22df8b2c7a8bb00871907495",
+      "bytes": 2258661,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "cernet",
+      "kind": "cidr",
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0/cernet46.txt",
+      "revision": "c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0",
+      "sha256": "19a1e745f957bad060ee1db5ed39b39a8cdde05cc43c5e3e2ee8eae746fbab66",
+      "bytes": 3383,
+      "fetched_at": "2026-12-12T10:54:09Z"
+    },
+    {
+      "name": "china4",
+      "kind": "cidr",
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0/china.txt",
+      "revision": "c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0",
+      "sha256": "cb083dfb203e3ab35f7edd571b1c971acd686b14346881b74cef104501fa3762",
+      "bytes": 64413,
+      "fetched_at": "2026-12-12T10:54:02Z"
+    },
+    {
+      "name": "china46",
+      "kind": "cidr",
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0/china46.txt",
+      "revision": "c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0",
+      "sha256": "acd0dad49ee05136c5329fd6c4226ba122836d135e52d6450e0887075fede8aa",
+      "bytes": 87236,
+      "fetched_at": "2026-12-12T10:53:51Z"
+    },
+    {
+      "name": "china6",
+      "kind": "cidr",
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0/china6.txt",
+      "revision": "c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0",
+      "sha256": "4162ee82cf91bc1bcbf8285d9350ee79c017da257cc9cf59e8da38ca87c74657",
+      "bytes": 22823,
+      "fetched_at": "2026-12-12T10:54:03Z"
+    },
+    {
+      "name": "china_domain",
+      "kind": "dnsmasq_china",
+      "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/5fda1020c097228b488666d2c8750d1a1a600ccb/accelerated-domains.china.conf",
+      "revision": "5fda1020c097228b488666d2c8750d1a1a600ccb",
+      "sha256": "2bb01dbd2b9169416aaed986a7584801afa7d703d07e1eab3b8481f3898a5cc3",
+      "bytes": 3950008,
+      "fetched_at": "2026-12-12T10:53:49Z"
+    },
+    {
+      "name": "cloudflare_ip",
+      "kind": "cloudflare",
+      "url": "https://api.cloudflare.com/client/v4/ips",
+      "revision": null,
+      "sha256": "f3d0a35768afd4a9a8307aa1033d50b9fa011b73836c9235c170aa31acac5efd",
+      "bytes": 505,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "dlc",
+      "kind": "dlc",
+      "url": "https://github.com/v2fly/domain-list-community/releases/download/20261212083538/dlc.dat_plain.yml",
+      "revision": "20261212083538",
+      "sha256": "9393d41ba737aa90da739ef88fda807c1b6f04b08cc6dc4e348e4f81ffce9cb8",
+      "bytes": 3800639,
+      "fetched_at": "2026-12-12T10:53:49Z"
+    },
+    {
+      "name": "gcloud_ip",
+      "kind": "google_ipranges",
+      "url": "https://www.gstatic.com/ipranges/cloud.json",
+      "revision": null,
+      "sha256": "7f3f082f6dda6b5a3fe91cccf8150c32297316b8452458fd511f1326d27834e9",
+      "bytes": 118975,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "geo_cn",
+      "kind": "dbip_country",
+      "url": "https://download.db-ip.com/free/dbip-country-lite-2026-12.csv.gz",
+      "revision": null,
+      "sha256": "903c1c7f052b5a42683c5b81190b4017a1f6356de6950fe7ef6218960684792d",
+      "bytes": 4507360,
+      "fetched_at": "2026-12-12T10:53:51Z"
+    },
+    {
+      "name": "gfwlist",
+      "kind": "gfwlist",
+      "url": "https://raw.githubusercontent.com/gfwlist/gfwlist/5916fc6c4f7e6766908e6463495fadd3f3ade2c1/gfwlist.txt",
+      "revision": "5916fc6c4f7e6766908e6463495fadd3f3ade2c1",
+      "sha256": "5dc3df9e7102e5da6d77e9dd67e63f3ddefa28527755bb70938c3894e1369845",
+      "bytes": 101340,
+      "fetched_at": "2026-12-11T10:48:32Z"
+    },
+    {
+      "name": "github_ip",
+      "kind": "github_meta",
+      "url": "https://api.github.com/meta",
+      "revision": null,
+      "sha256": "f24e2e0bacac9ea39884d6afc3973cfbe4f403d4b6553248b6a8ff60f60b4c54",
+      "bytes": 207015,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "google_ip",
+      "kind": "google_ipranges",
+      "url": "https://www.gstatic.com/ipranges/goog.json",
+      "revision": null,
+      "sha256": "1c727dec2f6ebcff3ecd35a0f9f34b4e4698ef283ac0f9b331c142ef13b721f1",
+      "bytes": 6315,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "iana_private_names",
+      "kind": "iana_special_domains",
+      "url": "https://www.iana.org/assignments/special-use-domain-names/special-use-domain-names.xml",
+      "revision": null,
+      "sha256": "8d38951eae749f2d5e3debb9d0882584e783c35878d2b560dbee534434d7d401",
+      "bytes": 5468,
+      "fetched_at": "2026-12-12T10:53:50Z"
+    },
+    {
+      "name": "iana_private_reverse",
+      "kind": "iana_locally_served_zones",
+      "url": "https://www.iana.org/assignments/locally-served-dns-zones/locally-served-dns-zones.xml",
+      "revision": null,
+      "sha256": "a33b13c54d7de5d014abcb4c2c68e19ddd49c4c49e53a92d8d2e1dc31261574c",
+      "bytes": 17437,
+      "fetched_at": "2026-12-12T10:53:50Z"
+    },
+    {
+      "name": "iana_v4_special",
+      "kind": "iana_special",
+      "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry-1.csv",
+      "revision": null,
+      "sha256": "eb6a86019369dfaa928ce6122a9ffa64a60478654ea3122efd146892695d955b",
+      "bytes": 2478,
+      "fetched_at": "2026-12-12T10:54:04Z"
+    },
+    {
+      "name": "iana_v6_special",
+      "kind": "iana_special",
+      "url": "https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry-1.csv",
+      "revision": null,
+      "sha256": "bf56772aef97fbf9b4a27c98b8511f2bb1ba96da4b9ccc12ab203a2496faba66",
+      "bytes": 2300,
+      "fetched_at": "2026-12-12T10:54:04Z"
+    },
+    {
+      "name": "mobile",
+      "kind": "cidr",
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0/cmcc46.txt",
+      "revision": "c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0",
+      "sha256": "2bbbb7f919a4c1d7e011cbe94a6fea89278b9956947f21c70e6fa780390f86b2",
+      "bytes": 18548,
+      "fetched_at": "2026-12-12T10:54:09Z"
+    },
+    {
+      "name": "rir_afrinic",
+      "kind": "rir",
+      "url": "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-latest",
+      "revision": null,
+      "sha256": "5549af71cfe1a4c7a204ad0cdd72b60d72366bbf2313f1e37b35eb4dc511001f",
+      "bytes": 496101,
+      "fetched_at": "2026-12-12T10:54:02Z"
+    },
+    {
+      "name": "rir_apnic",
+      "kind": "rir",
+      "url": "https://ftp.apnic.net/apnic/stats/apnic/delegated-apnic-latest",
+      "revision": null,
+      "sha256": "fd3ee5f9513a3752d8b5e8d0b75dfb5f084ad09215d75c6680f65938b61542c1",
+      "bytes": 4372139,
+      "fetched_at": "2026-12-12T10:53:55Z"
+    },
+    {
+      "name": "rir_arin",
+      "kind": "rir",
+      "url": "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest",
+      "revision": null,
+      "sha256": "e1a87f616043168fcfac0e61f3566cae46d0fd70db795c7b4c51983d706be434",
+      "bytes": 12956187,
+      "fetched_at": "2026-12-12T10:53:55Z"
+    },
+    {
+      "name": "rir_lacnic",
+      "kind": "rir",
+      "url": "https://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-latest",
+      "revision": null,
+      "sha256": "a2aa54c33407a592e000e2f7ce3dbb6e83468b9c69e86cdde6b07c9073ef9832",
+      "bytes": 2331200,
+      "fetched_at": "2026-12-12T10:53:58Z"
+    },
+    {
+      "name": "rir_ripe",
+      "kind": "rir",
+      "url": "https://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-latest",
+      "revision": null,
+      "sha256": "7361468261a6b51b4bff9a19dfcb1e1bbe3202daac7d50082837f54fe3d6df8a",
+      "bytes": 8334550,
+      "fetched_at": "2026-12-12T10:53:57Z"
+    },
+    {
+      "name": "telecom",
+      "kind": "cidr",
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0/chinanet46.txt",
+      "revision": "c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0",
+      "sha256": "63d7b029ce157653f94c0c36e3158780faefb8938c4d47dc19d442e542b06e93",
+      "bytes": 48353,
+      "fetched_at": "2026-12-12T10:54:06Z"
+    },
+    {
+      "name": "telegram_ip",
+      "kind": "cidr",
+      "url": "https://core.telegram.org/resources/cidr.txt",
+      "revision": null,
+      "sha256": "3ecd072cedf72eceee6961b18a51e37f905d5ce4a656a5d24cf5fea63e6ec651",
+      "bytes": 227,
+      "fetched_at": "2026-12-12T10:54:05Z"
+    },
+    {
+      "name": "unicom",
+      "kind": "cidr",
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0/unicom46.txt",
+      "revision": "c41a3ccb3b44fba1a0550d6a9e1120849d10c4f0",
+      "sha256": "b0b4fc473121a9c1c61da50e4e291760749ef9bfbdefa030aefa18311316871c",
+      "bytes": 41833,
+      "fetched_at": "2026-12-12T10:54:07Z"
+    }
+  ],
+  "rulesets": {
+    "domain/gfw": {
+      "type": "domain",
+      "description": "GFW 污染的域名（gfwlist，已应用 @@ 白名单）",
+      "total": 4407,
+      "entries": {
+        "domain_suffix": 4398,
+        "domain_regex": 9
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "gfwlist"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/gfw.json",
+          "bytes": 107759,
+          "sha256": "a92f6842d39bc116e65cc9fe2014f3659150dec1da7fa5b826f7a8e23dcb5a55"
+        },
+        "srs": {
+          "path": "domain/gfw.srs",
+          "bytes": 28694,
+          "sha256": "449850da7bbf3c9ad968553270ce769c16bffd43dcc7a2eb52a8eb9323c3468a"
+        }
+      }
+    },
+    "domain/privacy": {
+      "type": "domain",
+      "description": "会暴露客户端 IP / 位置 / DNS 出口的服务（DLC category-ip-geo-detect + 补充，不要直连）",
+      "total": 1706,
+      "entries": {
+        "domain": 120,
+        "domain_suffix": 1586
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:category-ip-geo-detect",
+        "privacy_domain"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/privacy.json",
+          "bytes": 40406,
+          "sha256": "bbbb7e8f61f0361e56978c18b18e12f191bfd0b7661f34a8be120dfb00b900db"
+        },
+        "srs": {
+          "path": "domain/privacy.srs",
+          "bytes": 10936,
+          "sha256": "f3860991fb5233922cb25b3696477c344e8d1d72487d8d2c086f41595d1ed3ae"
+        }
+      }
+    },
+    "domain/cn": {
+      "type": "domain",
+      "description": "中国大陆直连域名（DLC cn + @cn + 国内解析加速表；保留 cn/top，含 @cn domain_regex，logical 反选 gfw 最小交集）",
+      "total": 108648,
+      "entries": {
+        "domain": 342,
+        "domain_suffix": 108298,
+        "domain_regex": 8
+      },
+      "rejects": {},
+      "subtracted": 167,
+      "excluded": 26,
+      "logical": true,
+      "sources": [
+        "dlc:cn",
+        "dlc:*@cn",
+        "china_domain",
+        "-domain/gfw",
+        "-domain/privacy",
+        "exclude:domain/gfw"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/cn.json",
+          "bytes": 3000860,
+          "sha256": "607de426e2141846aa10d885e8ac71aece95c77565f5e22e7b2fd3e64f79e052"
+        },
+        "srs": {
+          "path": "domain/cn.srs",
+          "bytes": 428408,
+          "sha256": "7689149159a89438cf55cd46d1abf62b685c065846b21c23794225e07364c9bc"
+        }
+      }
+    },
+    "domain/private": {
+      "type": "domain",
+      "description": "内网 / 保留域名（IANA/RFC 保留名 + 精确路由器管理页 + 私有反向区）",
+      "total": 50,
+      "entries": {
+        "domain": 16,
+        "domain_suffix": 34
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "iana_private_names",
+        "icann_reserved_names",
+        "private_router",
+        "private_client",
+        "iana_private_reverse"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/private.json",
+          "bytes": 1595,
+          "sha256": "e3b78ea780e67ff225f5c7d1aab4d4657143a99028dcf928f628622032ff40a7"
+        },
+        "srs": {
+          "path": "domain/private.srs",
+          "bytes": 444,
+          "sha256": "bfaf0029cbf992ae029bb5dba7b7a6fe6fbc1681f8c73d750d75d293b949dec1"
+        }
+      }
+    },
+    "domain/ads": {
+      "type": "domain",
+      "description": "广告域名（等价 geosite:category-ads-all）",
+      "total": 911,
+      "entries": {
+        "domain": 155,
+        "domain_suffix": 756
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:category-ads-all"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/ads.json",
+          "bytes": 26135,
+          "sha256": "338247c171ca7063ecd2fd47f1dd308249a511ba70740cc2b81399e2acc0f4f4"
+        },
+        "srs": {
+          "path": "domain/ads.srs",
+          "bytes": 7335,
+          "sha256": "81109ecc9f6f3cf4ce53e2809f0470d82c548d57f327610efd83683813237a0c"
+        }
+      }
+    },
+    "domain/cn-global": {
+      "type": "domain",
+      "description": "国内与海外均提供服务的域名（domain/cn ∩ DLC geolocation-!cn，已排除 gfw）",
+      "total": 1226,
+      "entries": {
+        "domain": 361,
+        "domain_suffix": 865
+      },
+      "rejects": {},
+      "subtracted": 4,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:geolocation-!cn",
+        "intersect:domain/cn",
+        "-domain/gfw (strict)"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/cn-global.json",
+          "bytes": 36662,
+          "sha256": "4003500c37185bff890694d5ab29aa53e74ba081c1132adca71c7fb8e117ccb5"
+        },
+        "srs": {
+          "path": "domain/cn-global.srs",
+          "bytes": 9831,
+          "sha256": "ae3f09337d0cd9876f788988f8883a2fd91e164c1665f8f532f6c1eb0374f45a"
+        }
+      }
+    },
+    "domain/global": {
+      "type": "domain",
+      "description": "非中国大陆域名（DLC geolocation-!cn，已严格扣除 domain/cn-global 与 domain/cn）",
+      "total": 23357,
+      "entries": {
+        "domain": 100,
+        "domain_suffix": 23257
+      },
+      "rejects": {},
+      "subtracted": 1341,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:geolocation-!cn",
+        "-domain/cn-global (strict)",
+        "-domain/cn (strict)"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/global.json",
+          "bytes": 599042,
+          "sha256": "8b1002ef8d4c433bfdd806145e9d09a174cc71128f5315407071d3e8d2234491"
+        },
+        "srs": {
+          "path": "domain/global.srs",
+          "bytes": 141939,
+          "sha256": "810ab9daa2043d5ef2fc491b76468fbeda4cc767cab2c10d9531f1dd6e6e84ab"
+        }
+      }
+    },
+    "domain/service/google": {
+      "type": "domain",
+      "description": "Google（含 gstatic / recaptcha）",
+      "total": 820,
+      "entries": {
+        "domain": 1,
+        "domain_suffix": 819
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:google"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/google.json",
+          "bytes": 20137,
+          "sha256": "0d732b92ff37f0794dffdbb71a5712fd7d4333aacbf653b97d387bd9748add84"
+        },
+        "srs": {
+          "path": "domain/service/google.srs",
+          "bytes": 6009,
+          "sha256": "aa92eb772f45a37208fdc554aa6facc8bbcb7850fb6b02b5885933ad611dd53d"
+        }
+      }
+    },
+    "domain/service/youtube": {
+      "type": "domain",
+      "description": "YouTube",
+      "total": 176,
+      "entries": {
+        "domain": 1,
+        "domain_suffix": 175
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:youtube"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/youtube.json",
+          "bytes": 4408,
+          "sha256": "c222c301ac2994815d04d9ad09e76bf5ed2a08073848ad9f7d525fbadfef3de7"
+        },
+        "srs": {
+          "path": "domain/service/youtube.srs",
+          "bytes": 1134,
+          "sha256": "be2793e860c016a7e077456470076e8ceb7273df2dbfb7ba0b9b0093049351d7"
+        }
+      }
+    },
+    "domain/service/netflix": {
+      "type": "domain",
+      "description": "Netflix",
+      "total": 28,
+      "entries": {
+        "domain_suffix": 24,
+        "domain_regex": 4
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:netflix"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/netflix.json",
+          "bytes": 1040,
+          "sha256": "baf689eabb07eeb7f098c9cf50e4a155214b24e26f28dd1ebd22a3d81b396b71"
+        },
+        "srs": {
+          "path": "domain/service/netflix.srs",
+          "bytes": 344,
+          "sha256": "e0691de1344e2715ffc323412b820b7d877fd493cec929fb18cf1256cf9479b7"
+        }
+      }
+    },
+    "domain/service/disney": {
+      "type": "domain",
+      "description": "Disney / Disney+",
+      "total": 222,
+      "entries": {
+        "domain": 4,
+        "domain_suffix": 217,
+        "domain_regex": 1
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:disney"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/disney.json",
+          "bytes": 6217,
+          "sha256": "3f566a95e9e6ac61969f9c5886be303ae727674c9b9fe94d2246df66f0594b20"
+        },
+        "srs": {
+          "path": "domain/service/disney.srs",
+          "bytes": 2235,
+          "sha256": "2ceeba9c4333d38bd76f0c25971f897155290da37013eb23f6bcc137b008d22f"
+        }
+      }
+    },
+    "domain/service/spotify": {
+      "type": "domain",
+      "description": "Spotify",
+      "total": 25,
+      "entries": {
+        "domain": 7,
+        "domain_suffix": 18
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:spotify"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/spotify.json",
+          "bytes": 897,
+          "sha256": "537869311d57839b03c3cea8f475bea7b06a1b7b4726f19822bbde30c84a5f20"
+        },
+        "srs": {
+          "path": "domain/service/spotify.srs",
+          "bytes": 361,
+          "sha256": "fcb8b834c10d830fc86423d6771370d7304396580db276635632f30504ac14f9"
+        }
+      }
+    },
+    "domain/service/telegram": {
+      "type": "domain",
+      "description": "Telegram",
+      "total": 21,
+      "entries": {
+        "domain_suffix": 21
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:telegram"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/telegram.json",
+          "bytes": 564,
+          "sha256": "ccf72cd85a09e8c4c0566b2bb2ae339ee55c3fd441e43c38a15fbbfa73de7d93"
+        },
+        "srs": {
+          "path": "domain/service/telegram.srs",
+          "bytes": 248,
+          "sha256": "30cd392b1d79b0569af077874b36c6892bf13a94dce0d8e4410c3b1976d62ea2"
+        }
+      }
+    },
+    "domain/service/twitter": {
+      "type": "domain",
+      "description": "X / Twitter",
+      "total": 24,
+      "entries": {
+        "domain_suffix": 24
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:twitter"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/twitter.json",
+          "bytes": 667,
+          "sha256": "3e60bce6294e1d69451f7f425c39836d0c76130b7e2cb883d0a6223f8d0a777d"
+        },
+        "srs": {
+          "path": "domain/service/twitter.srs",
+          "bytes": 284,
+          "sha256": "a2da69babdc2441e8ac487ddf91a5259e4628de74f44bb9bcd6a2113841bac0f"
+        }
+      }
+    },
+    "domain/service/ai": {
+      "type": "domain",
+      "description": "AI 服务（OpenAI / Anthropic / Gemini 等，geosite:category-ai-!cn）",
+      "total": 238,
+      "entries": {
+        "domain": 45,
+        "domain_suffix": 192,
+        "domain_regex": 1
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:category-ai-!cn"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/ai.json",
+          "bytes": 7110,
+          "sha256": "6d764deffe07f121503ce77611d9896c4f0899d958d21593fb1cde3bd1b5e389"
+        },
+        "srs": {
+          "path": "domain/service/ai.srs",
+          "bytes": 2340,
+          "sha256": "6f91b71e7ceb8dbf769be0fef10347973c4818a12b569d015ca6d8e7105cba57"
+        }
+      }
+    },
+    "domain/service/github": {
+      "type": "domain",
+      "description": "GitHub（含 raw / gist / pages）",
+      "total": 60,
+      "entries": {
+        "domain": 29,
+        "domain_suffix": 31
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:github"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/github.json",
+          "bytes": 2501,
+          "sha256": "2a6ced32d51856492f20c2cecc9263f5c3b3e545e9774d2b85a46d90531d01f0"
+        },
+        "srs": {
+          "path": "domain/service/github.srs",
+          "bytes": 727,
+          "sha256": "1820491048e4e1affb2630ee37ba2f9fd8af476bd9ff291e0fd60724490423c9"
+        }
+      }
+    },
+    "domain/service/apple": {
+      "type": "domain",
+      "description": "Apple（已排除 DLC 标记 @cn 的国内节点，那部分在 domain/cn）",
+      "total": 1360,
+      "entries": {
+        "domain": 6,
+        "domain_suffix": 1354
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:apple"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/apple.json",
+          "bytes": 39613,
+          "sha256": "c0b72605230eff08770136ca961811f731ae1395fccbc675049625d59c751604"
+        },
+        "srs": {
+          "path": "domain/service/apple.srs",
+          "bytes": 12558,
+          "sha256": "7a26d8b9e5d7d4855ceaa55592934c36fba86fa5a9452c8912a376589aa773a6"
+        }
+      }
+    },
+    "domain/service/microsoft": {
+      "type": "domain",
+      "description": "Microsoft（已排除 @cn 国内节点）",
+      "total": 512,
+      "entries": {
+        "domain": 17,
+        "domain_suffix": 495
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:microsoft"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/microsoft.json",
+          "bytes": 14315,
+          "sha256": "0e8ca62039b75deded9ae2758987f0ddbfc56ab3ee9ac8b9c32bc8a6e7c0e188"
+        },
+        "srs": {
+          "path": "domain/service/microsoft.srs",
+          "bytes": 4894,
+          "sha256": "886f46176bb3757617ea68cc138c26240a313a8f347b6ffd493a0090a196faab"
+        }
+      }
+    },
+    "domain/service/steam": {
+      "type": "domain",
+      "description": "Steam（已排除 @cn 国内节点）",
+      "total": 44,
+      "entries": {
+        "domain": 16,
+        "domain_suffix": 28
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:steam"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/steam.json",
+          "bytes": 1555,
+          "sha256": "5730cb8b0574ad5f9d31e02e2b46a6e2b180f18060685d90e4bf5981d5aa8802"
+        },
+        "srs": {
+          "path": "domain/service/steam.srs",
+          "bytes": 611,
+          "sha256": "4746ecfb7acd22fa532a8197138085c4e5b2cc80a2996b2c30a91d896be5173d"
+        }
+      }
+    },
+    "domain/service/tiktok": {
+      "type": "domain",
+      "description": "TikTok / ByteDance",
+      "total": 39,
+      "entries": {
+        "domain": 6,
+        "domain_suffix": 33
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:tiktok"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/tiktok.json",
+          "bytes": 1275,
+          "sha256": "328d35a720f9eebc8af5902ef42b4213449d04862c6752b27bd50b145b7af6a0"
+        },
+        "srs": {
+          "path": "domain/service/tiktok.srs",
+          "bytes": 482,
+          "sha256": "03a1f2d572f146c70dadaf5721b792843f8f5acaa7d5670015ec0364796c9ea6"
+        }
+      }
+    },
+    "domain/service/meta": {
+      "type": "domain",
+      "description": "Meta（Facebook / Instagram / WhatsApp）",
+      "total": 478,
+      "entries": {
+        "domain": 1,
+        "domain_suffix": 477
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:facebook",
+        "dlc:instagram",
+        "dlc:whatsapp"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/meta.json",
+          "bytes": 13070,
+          "sha256": "bf3a2ba7ef55de33366e003714980d3d8f9fe2aaca76599d473dd792178a143c"
+        },
+        "srs": {
+          "path": "domain/service/meta.srs",
+          "bytes": 3748,
+          "sha256": "d95d2ff50cd22c1e4c00b22d5ab43cd6eb3363b32d905cb2240c423a6bb55923"
+        }
+      }
+    },
+    "domain/service/discord": {
+      "type": "domain",
+      "description": "Discord",
+      "total": 28,
+      "entries": {
+        "domain": 2,
+        "domain_suffix": 26
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:discord"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/discord.json",
+          "bytes": 906,
+          "sha256": "dd472e9ef6c1e7456aa7fbbbae0a457b95df5ca1b176d26a1fa25beadfc34fe3"
+        },
+        "srs": {
+          "path": "domain/service/discord.srs",
+          "bytes": 408,
+          "sha256": "289c98b6887f4de780670618deed0613c2cd489818b2c8abd1ee9d12bb972734"
+        }
+      }
+    },
+    "domain/service/twitch": {
+      "type": "domain",
+      "description": "Twitch",
+      "total": 35,
+      "entries": {
+        "domain": 27,
+        "domain_suffix": 8
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:twitch"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/twitch.json",
+          "bytes": 1395,
+          "sha256": "c9f220dfa00bca2602163dd8e519fd492f487810ddb3872967f670019d0e7eba"
+        },
+        "srs": {
+          "path": "domain/service/twitch.srs",
+          "bytes": 438,
+          "sha256": "de69ef16d0822eff79b7a1ac2d4b66cbf72646797dfbdb6a7314d796b1d7e805"
+        }
+      }
+    },
+    "domain/service/reddit": {
+      "type": "domain",
+      "description": "Reddit",
+      "total": 12,
+      "entries": {
+        "domain_suffix": 12
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:reddit"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/reddit.json",
+          "bytes": 395,
+          "sha256": "88d3193a2dceb9d24b899f7570ea131e37b822e26f425f9e4832462db9109a59"
+        },
+        "srs": {
+          "path": "domain/service/reddit.srs",
+          "bytes": 181,
+          "sha256": "4677ea3324d082ca9a47c2bae79f27f04fdf008e1a5946ec6a4485887559b521"
+        }
+      }
+    },
+    "domain/service/epicgames": {
+      "type": "domain",
+      "description": "Epic Games Store / Fortnite",
+      "total": 31,
+      "entries": {
+        "domain_suffix": 30,
+        "domain_regex": 1
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:epicgames"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/epicgames.json",
+          "bytes": 966,
+          "sha256": "a601b31f26f49486cee6f530ccdd0bbeb37e42284a8ecb83525f9b0e4981aa9d"
+        },
+        "srs": {
+          "path": "domain/service/epicgames.srs",
+          "bytes": 405,
+          "sha256": "e65c87745721bdcf26c8a3958cff98c575fab2d77e6ea3a5bca33cd571b53350"
+        }
+      }
+    },
+    "domain/service/amazon": {
+      "type": "domain",
+      "description": "Amazon 购物（不含 AWS，AWS 见 ip/service/aws）",
+      "total": 182,
+      "entries": {
+        "domain_suffix": 182
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "dlc:amazon"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/service/amazon.json",
+          "bytes": 4828,
+          "sha256": "9a24ab4dcd56abb42d493bb8bca64453cd4928d3948c5899d5c2297f9df442e3"
+        },
+        "srs": {
+          "path": "domain/service/amazon.srs",
+          "bytes": 1691,
+          "sha256": "6b147272e030b9ac2c5cfd9217b7a0a50518063f25d7241c0a3826d380e81057"
+        }
+      }
+    },
+    "domain/proxy": {
+      "type": "domain",
+      "description": "国外常用服务合集（gfw + 精选服务）。路由顺序：domain/gfw → domain/cn → domain/proxy",
+      "total": 6153,
+      "entries": {
+        "domain": 75,
+        "domain_suffix": 6062,
+        "domain_regex": 16
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "domain/gfw",
+        "domain/service/google",
+        "domain/service/youtube",
+        "domain/service/netflix",
+        "domain/service/disney",
+        "domain/service/spotify",
+        "domain/service/telegram",
+        "domain/service/twitter",
+        "domain/service/ai",
+        "domain/service/github",
+        "domain/service/steam",
+        "domain/service/tiktok",
+        "domain/service/meta",
+        "domain/service/discord",
+        "domain/service/twitch",
+        "domain/service/reddit",
+        "domain/service/epicgames",
+        "domain/service/amazon"
+      ],
+      "files": {
+        "json": {
+          "path": "domain/proxy.json",
+          "bytes": 155227,
+          "sha256": "52959f2e94489c4627f59198aac4b63dcece9f8fb292f5b606fd0519549fb67a"
+        },
+        "srs": {
+          "path": "domain/proxy.srs",
+          "bytes": 40388,
+          "sha256": "ecb12889c5225418a91b5cb58b5885ad55add6e9470b75828dc3ff009484dbdd"
+        }
+      }
+    },
+    "ip/cn": {
+      "type": "ip",
+      "description": "中国大陆 IP（BGP + 五个 RIR 登记 + DB-IP 地理归属，v4+v6）",
+      "total": 12832,
+      "entries": {
+        "ip_cidr": 12832
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "china46",
+        "geo_cn:CN",
+        "rir_apnic:CN",
+        "rir_arin:CN",
+        "rir_ripe:CN",
+        "rir_lacnic:CN",
+        "rir_afrinic:CN"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/cn.json",
+          "bytes": 353802,
+          "sha256": "f4302ca39b7fce8a97151be061fccb7e42fdb883cb19b3f7bf5fa5b51e4ddabf"
+        },
+        "srs": {
+          "path": "ip/cn.srs",
+          "bytes": 55013,
+          "sha256": "b607605b03cfe5ea84155feedab69f4d89e6d24c3ddb54528c9b52ac83c83e17"
+        }
+      }
+    },
+    "ip/cn4": {
+      "type": "ip",
+      "description": "中国大陆 IPv4（BGP + RIR + 地理归属）",
+      "total": 7188,
+      "entries": {
+        "ip_cidr": 7188
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "china4",
+        "geo_cn:CN",
+        "rir_apnic:CN",
+        "rir_arin:CN",
+        "rir_ripe:CN",
+        "rir_lacnic:CN",
+        "rir_afrinic:CN"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/cn4.json",
+          "bytes": 191196,
+          "sha256": "443267821682b294512f239253d763a409605eba765071e1daf9644c47fdcfaa"
+        },
+        "srs": {
+          "path": "ip/cn4.srs",
+          "bytes": 26968,
+          "sha256": "15572bc1af959368febd582265187b888db67beee48b60a8c563fb2bc80dd182"
+        }
+      }
+    },
+    "ip/cn6": {
+      "type": "ip",
+      "description": "中国大陆 IPv6（BGP + RIR + 地理归属）",
+      "total": 5644,
+      "entries": {
+        "ip_cidr": 5644
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "china6",
+        "geo_cn:CN",
+        "rir_apnic:CN",
+        "rir_arin:CN",
+        "rir_ripe:CN",
+        "rir_lacnic:CN",
+        "rir_afrinic:CN"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/cn6.json",
+          "bytes": 162681,
+          "sha256": "4e4c41c95d6cd02508d22de1752199659e7406b03b5815137ba0f76fada0cb31"
+        },
+        "srs": {
+          "path": "ip/cn6.srs",
+          "bytes": 26718,
+          "sha256": "e567dfa96427df83cd83084357f23d65a4a6942e6a85424ac26188848e9eeb35"
+        }
+      }
+    },
+    "ip/private": {
+      "type": "ip",
+      "description": "特殊用途与组播地址（IANA 特殊用途注册表中 Globally Reachable = False 的条目 + 组播固定段）",
+      "total": 27,
+      "entries": {
+        "ip_cidr": 27
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "iana_v4_special",
+        "iana_v6_special",
+        "iana_multicast"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/private.json",
+          "bytes": 712,
+          "sha256": "862819db91f4bfa9a658ee10ab644cb18e58551db5b93901e4a915d19c296a34"
+        },
+        "srs": {
+          "path": "ip/private.srs",
+          "bytes": 211,
+          "sha256": "6512c4a3422754938653e188a0f0719a3f0a2f65ba402dc7f7a7dff35943192e"
+        }
+      }
+    },
+    "ip/gfw": {
+      "type": "ip",
+      "description": "gfwlist 中以 IP 形式出现的条目（数量很少，保留以求完整）",
+      "total": 1,
+      "entries": {
+        "ip_cidr": 1
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "gfwlist"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/gfw.json",
+          "bytes": 101,
+          "sha256": "48c4d74ccbeb39b9ef06ec6d4a10a86e4de7f169ed879046b0f70b6ec92b5ba9"
+        },
+        "srs": {
+          "path": "ip/gfw.srs",
+          "bytes": 32,
+          "sha256": "738f5a0796d2cd14de8ceab86eefd0ce87be4d5399fa01a0c0bb3e2ae497c0ea"
+        }
+      }
+    },
+    "ip/service/telegram": {
+      "type": "ip",
+      "description": "Telegram 官方 CIDR（core.telegram.org）",
+      "total": 11,
+      "entries": {
+        "ip_cidr": 11
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "telegram_ip"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/telegram.json",
+          "bytes": 374,
+          "sha256": "b91ad816eb4fce0def77556dec9357b8c7d259a132f6d098294d5329e4b64d52"
+        },
+        "srs": {
+          "path": "ip/service/telegram.srs",
+          "bytes": 117,
+          "sha256": "95a0011cd94f862f0a4f8ae801d24b153bc632f97c80f73220a704ef09167217"
+        }
+      }
+    },
+    "ip/service/cloudflare": {
+      "type": "ip",
+      "description": "Cloudflare 官方 CIDR（注意：共享 Anycast，不等于 Cloudflare 自家业务）",
+      "total": 22,
+      "entries": {
+        "ip_cidr": 22
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "cloudflare_ip"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/cloudflare.json",
+          "bytes": 653,
+          "sha256": "b9d0a00bd5566f8738c8774a4d1e94906b28399b18f08b2774b1341964e761d9"
+        },
+        "srs": {
+          "path": "ip/service/cloudflare.srs",
+          "bytes": 221,
+          "sha256": "94b67131e0585d5c941361fb7b02f918404f99c327607f67bfd7090608cabc54"
+        }
+      }
+    },
+    "ip/service/google": {
+      "type": "ip",
+      "description": "Google 自有服务 IP 段（goog.json，含 GFE / YouTube）",
+      "total": 148,
+      "entries": {
+        "ip_cidr": 148
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "google_ip"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/google.json",
+          "bytes": 3923,
+          "sha256": "9528e275191ce23f57033fdb9bbcd2ca2938d6eea75f22e556488b32dc952cd6"
+        },
+        "srs": {
+          "path": "ip/service/google.srs",
+          "bytes": 851,
+          "sha256": "78e52dbb2ebc6c0ced64154797ef6880d58bcb76de638d8577be3d907ceb260b"
+        }
+      }
+    },
+    "ip/service/gcloud": {
+      "type": "ip",
+      "description": "Google Cloud 客户可用 IP 段（cloud.json，与 google 分开）",
+      "total": 496,
+      "entries": {
+        "ip_cidr": 496
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "gcloud_ip"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/gcloud.json",
+          "bytes": 13064,
+          "sha256": "5cc1d83eebd4419c7a16d3e2e5a7181350e07053228f1855f8ed6d022dbd4662"
+        },
+        "srs": {
+          "path": "ip/service/gcloud.srs",
+          "bytes": 1108,
+          "sha256": "9278fb3d039d017fe954d931ae7fd6dab31fb8c612559ac2915fd2c2e9aba48f"
+        }
+      }
+    },
+    "ip/service/aws": {
+      "type": "ip",
+      "description": "AWS CloudFront 边缘（官方 ip-ranges.json；全量 AWS 请改选择器）",
+      "total": 217,
+      "entries": {
+        "ip_cidr": 217
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "aws_ip:CLOUDFRONT"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/aws.json",
+          "bytes": 5997,
+          "sha256": "5f158f12078055e6e64bc84e0ff98e8a40585c8dd562f0a3902487f326b16825"
+        },
+        "srs": {
+          "path": "ip/service/aws.srs",
+          "bytes": 1038,
+          "sha256": "7c41a9cd96094f2120fe9f0e2cf8f14cb6beeba3d71a2656748560d1c42cfbe9"
+        }
+      }
+    },
+    "ip/service/github": {
+      "type": "ip",
+      "description": "GitHub 官方 meta（web/api/git/pages/packages/hooks/importer/shared_ingress）",
+      "total": 169,
+      "entries": {
+        "ip_cidr": 169
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "github_ip:web,api,git,pages,packages,hooks,importer,shared_ingress"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/github.json",
+          "bytes": 4749,
+          "sha256": "f91a69739f9dd012bbd27b992471484db8a4f1a53f90d6f9db6a1de8bdbf0128"
+        },
+        "srs": {
+          "path": "ip/service/github.srs",
+          "bytes": 782,
+          "sha256": "f54844a4f8863299ee9fdb2e7bd671c0a4df66c97d3c0fae75382a4c9da3b946"
+        }
+      }
+    },
+    "ip/service/netflix": {
+      "type": "ip",
+      "description": "Netflix 前缀（AS2906 + AS40027，BGP 观测）",
+      "total": 256,
+      "entries": {
+        "ip_cidr": 256
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "bgp_v4:2906",
+        "bgp_v6:2906",
+        "bgp_v4:40027",
+        "bgp_v6:40027"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/netflix.json",
+          "bytes": 7741,
+          "sha256": "7f81d13db9b951016d6622143f5e89330286e49e5e2555b0df26e42b297a57fa"
+        },
+        "srs": {
+          "path": "ip/service/netflix.srs",
+          "bytes": 524,
+          "sha256": "4903d53fcc977365cf333cd7ffe3b488274aee75d18d09eed531e1645b283deb"
+        }
+      }
+    },
+    "ip/service/twitter": {
+      "type": "ip",
+      "description": "X / Twitter 前缀（AS13414，BGP 观测）",
+      "total": 14,
+      "entries": {
+        "ip_cidr": 14
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "bgp_v4:13414",
+        "bgp_v6:13414"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/twitter.json",
+          "bytes": 467,
+          "sha256": "2ea00e970467801ff855d4aa6400ca248b51d9259649bf89362f9e77d59879b9"
+        },
+        "srs": {
+          "path": "ip/service/twitter.srs",
+          "bytes": 165,
+          "sha256": "4acff4374a2e807d3acd80dad463226f3dc1ed14e08bac7642d08166435a0b3c"
+        }
+      }
+    },
+    "ip/service/steam": {
+      "type": "ip",
+      "description": "Steam 前缀（AS32590，BGP 观测）",
+      "total": 32,
+      "entries": {
+        "ip_cidr": 32
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "bgp_v4:32590",
+        "bgp_v6:32590"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/steam.json",
+          "bytes": 965,
+          "sha256": "b0bfb053660587c8286cd09b2235c11df60b7705026c92dd8631cd1d50ab0048"
+        },
+        "srs": {
+          "path": "ip/service/steam.srs",
+          "bytes": 225,
+          "sha256": "50474380c30abdea5f6f0bee5eb6324db394522b7de1a5be3573827312e86220"
+        }
+      }
+    },
+    "ip/service/meta": {
+      "type": "ip",
+      "description": "Meta / Facebook 前缀（AS32934，BGP 观测）",
+      "total": 36,
+      "entries": {
+        "ip_cidr": 36
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "bgp_v4:32934",
+        "bgp_v6:32934"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/meta.json",
+          "bytes": 1016,
+          "sha256": "3bc499fe8c068ed6b4caa59c9a30b9fa0814919e7a2b0b0936d4d8876f3bbbb7"
+        },
+        "srs": {
+          "path": "ip/service/meta.srs",
+          "bytes": 268,
+          "sha256": "c66ad02c27497fbd693080168a3e0d9c6dba1981b717c2572b2a2a8c141cb0fd"
+        }
+      }
+    },
+    "ip/service/tiktok": {
+      "type": "ip",
+      "description": "TikTok / ByteDance 前缀（AS396986，BGP 观测）",
+      "total": 172,
+      "entries": {
+        "ip_cidr": 172
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "bgp_v4:396986",
+        "bgp_v6:396986"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/service/tiktok.json",
+          "bytes": 4793,
+          "sha256": "bdb6b0982d71bf73be51448de9da28bef06f9c534097a5b35a5d71cf81ef2929"
+        },
+        "srs": {
+          "path": "ip/service/tiktok.srs",
+          "bytes": 584,
+          "sha256": "87d3959fdafc2ec71df53ec8a9aa603c2354aece3fe9ab388aab74186d3c90b0"
+        }
+      }
+    },
+    "ip/operator/telecom": {
+      "type": "ip",
+      "description": "中国电信",
+      "total": 3014,
+      "entries": {
+        "ip_cidr": 3014
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "telecom"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/operator/telecom.json",
+          "bytes": 81582,
+          "sha256": "f87535ee12ae0858399c175a00bae2f3ff5a3b6b975a113c171dcad6c003f88f"
+        },
+        "srs": {
+          "path": "ip/operator/telecom.srs",
+          "bytes": 11652,
+          "sha256": "20d20ae10b4f2d21f4beddb949d979685db390b86163c638e14a6d7896a70cdf"
+        }
+      }
+    },
+    "ip/operator/unicom": {
+      "type": "ip",
+      "description": "中国联通",
+      "total": 2554,
+      "entries": {
+        "ip_cidr": 2554
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "unicom"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/operator/unicom.json",
+          "bytes": 70002,
+          "sha256": "a26dbb8ca791b48e51bfffdd50b24b57187e5cdcd321ead82f8204708f038bfa"
+        },
+        "srs": {
+          "path": "ip/operator/unicom.srs",
+          "bytes": 9692,
+          "sha256": "389633246d449ee6d114f2647e5791a7bd235e9a7febfe75e0f077776d659efa"
+        }
+      }
+    },
+    "ip/operator/mobile": {
+      "type": "ip",
+      "description": "中国移动",
+      "total": 1149,
+      "entries": {
+        "ip_cidr": 1149
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "mobile"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/operator/mobile.json",
+          "bytes": 31262,
+          "sha256": "7d82ce0def611bd5d5dd10476496c3a014e32a5d4ba3c75fc1ed125feefce2de"
+        },
+        "srs": {
+          "path": "ip/operator/mobile.srs",
+          "bytes": 4621,
+          "sha256": "6265c62456c0a2b7070150ad34710648c206c2236c6aad678d49b9145d8f35cf"
+        }
+      }
+    },
+    "ip/operator/cernet": {
+      "type": "ip",
+      "description": "教育网",
+      "total": 212,
+      "entries": {
+        "ip_cidr": 212
+      },
+      "rejects": {},
+      "subtracted": 0,
+      "excluded": 0,
+      "logical": false,
+      "sources": [
+        "cernet"
+      ],
+      "files": {
+        "json": {
+          "path": "ip/operator/cernet.json",
+          "bytes": 5790,
+          "sha256": "15cc4624cb9b7de5bcd086865f9e865842dd849a95fa55d863cc233ccf25f2e6"
+        },
+        "srs": {
+          "path": "ip/operator/cernet.srs",
+          "bytes": 925,
+          "sha256": "925c36145792723cd456ae387914653307a1ae628991761c32596dd80cb6a3ae"
+        }
+      }
+    }
+  }
+}
